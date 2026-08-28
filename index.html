@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCare Health | Modern Medical Portal</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> Aura<span>Care</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#departments">Departments</a></li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="btn btn-primary nav-btn" onclick="openModal()">Book Appointment</button>
+            <div class="menu-toggle" id="mobile-menu" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge">24/7 Premium Healthcare</span>
+            <h1>Advanced Medical Solutions For Your Family</h1>
+            <p>Access world-class medical specialists, state-of-the-art facilities, and personalized treatment plans designed for your well-being.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" onclick="openModal()">Book Consultation</button>
+                <a href="#doctors" class="btn btn-secondary">Find a Specialist</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Expert Doctors</p>
+                </div>
+                <div class="stat-item">
+                    <h3>15+</h3>
+                    <p>Specialties</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99%</h3>
+                    <p>Patient Satisfaction</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=1000&auto=format&fit=crop" alt="AuraCare Healthcare Building">
+        </div>
+    </section>
+
+    <!-- Medical Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Our Core Medical Services</h2>
+            <p>Comprehensive healthcare designed with cutting-edge technology and patient-first care.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-truck-medical"></i>
+                <h3>Emergency Care</h3>
+                <p>24/7 rapid response unit equipped for urgent critical care and emergency procedures.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-stethoscope"></i>
+                <h3>General Checkups</h3>
+                <p>Comprehensive physical health assessments, lab screenings, and preventive medicine.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-vial"></i>
+                <h3>Diagnostic Lab</h3>
+                <p>Accurate automated lab diagnostic services, imaging, CT scans, and MRI scans.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h3>Cardiology Care</h3>
+                <p>Advanced cardiovascular disease diagnosis, heart care management, and surgery.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-brain"></i>
+                <h3>Neurology Center</h3>
+                <p>Expert diagnosis and specialized therapy for neurological and brain disorders.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-child"></i>
+                <h3>Pediatrics</h3>
+                <p>Dedicated medical care, routine checkups, and vaccinations for infants and children.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments & Doctors Section -->
+    <section class="doctors" id="departments">
+        <div class="section-title">
+            <h2>Specialized Departments & Doctors</h2>
+            <p>Explore our specialized medical units or search directly for expert doctors.</p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="filter-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="doctorSearch" placeholder="Search doctor name, disease, or department..." onkeyup="filterDoctors()">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCategory('all', event)">All Departments</button>
+                <button class="filter-btn" onclick="filterCategory('Cardiology', event)">Cardiology</button>
+                <button class="filter-btn" onclick="filterCategory('Neurology', event)">Neurology</button>
+                <button class="filter-btn" onclick="filterCategory('Pediatrics', event)">Pediatrics</button>
+                <button class="filter-btn" onclick="filterCategory('Dermatology', event)">Dermatology</button>
+            </div>
+        </div>
+
+        <!-- Doctors Grid -->
+        <div class="doctors-grid" id="doctors">
+            <!-- Doctor Card 1 -->
+            <div class="doctor-card" data-category="Cardiology" data-keywords="heart attack hypertension angina dr sarah khan cardiology">
+                <div class="doctor-img">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800&auto=format&fit=crop" alt="Dr. Sarah Khan" width="300px">
+                    <span class="status-badge available">Available Today</span>
+                </div>
+                <div class="doctor-info">
+                    <span class="specialty">Cardiology</span>
+                    <h3>Dr. Sarah Khan</h3>
+                    <p class="qualification">MBBS, FCPS (Cardiology)</p>
+                    <div class="details">
+                        <p><i class="fa-regular fa-clock"></i> <strong>Schedule:</strong> Mon - Fri (09:00 AM - 02:00 PM)</p>
+                        <p><i class="fa-solid fa-notes-medical"></i> <strong>Treats:</strong> Heart Attack, Angina, High Blood Pressure</p>
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="openModal('Dr. Sarah Khan')">Book Appointment</button>
+                </div>
+            </div>
+
+            <!-- Doctor Card 2 -->
+            <div class="doctor-card" data-category="Neurology" data-keywords="brain migraine epilepsy stroke dr david chen neurology">
+                <div class="doctor-img">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=800&auto=format&fit=crop" alt="Dr. David Chen" width="300px">
+                    <span class="status-badge available">Available Today</span>
+                </div>
+                <div class="doctor-info">
+                    <span class="specialty">Neurology</span>
+                    <h3>Dr. David Chen</h3>
+                    <p class="qualification">MD, PhD (Neuroscience)</p>
+                    <div class="details">
+                        <p><i class="fa-regular fa-clock"></i> <strong>Schedule:</strong> Mon - Thu (11:00 AM - 05:00 PM)</p>
+                        <p><i class="fa-solid fa-notes-medical"></i> <strong>Treats:</strong> Migraines, Stroke, Epilepsy, Parkinson's</p>
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="openModal('Dr. David Chen')">Book Appointment</button>
+                </div>
+            </div>
+
+            <!-- Doctor Card 3 (Updated Image & Metadata) -->
+            <div class="doctor-card" data-category="Dermatology" data-keywords="skin acne eczema psoriasis dr ayesha ahmed dermatology">
+                <div class="doctor-img">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.n7DrUmvDimESw4A8Fau9FwHaIU?r=0&pid=Api&h=220&P=0" alt="Dr. Ayesha Ahmed" width="300px">
+                    <span class="status-badge available">Available Today</span>
+                </div>
+                <div class="doctor-info">
+                    <span class="specialty">Dermatology</span>
+                    <h3>Dr. Ayesha Ahmed</h3>
+                    <p class="qualification">MBBS, MD (Dermatology)</p>
+                    <div class="details">
+                        <p><i class="fa-regular fa-clock"></i> <strong>Schedule:</strong> Tue - Sat (02:00 PM - 08:00 PM)</p>
+                        <p><i class="fa-solid fa-notes-medical"></i> <strong>Treats:</strong> Acne, Eczema, Psoriasis, Skin Allergies</p>
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="openModal('Dr. Ayesha Ahmed')">Book Appointment</button>
+                </div>
+            </div>
+
+            <!-- Doctor Card 4 -->
+            <div class="doctor-card" data-category="Pediatrics" data-keywords="child fever asthma vaccination dr michael ross pediatrics">
+                <div class="doctor-img">
+                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=800&auto=format&fit=crop" alt="Dr. Michael Ross" width="300px">
+                    <span class="status-badge busy">Busy Today</span>
+                </div>
+                <div class="doctor-info">
+                    <span class="specialty">Pediatrics</span>
+                    <h3>Dr. Michael Ross</h3>
+                    <p class="qualification">MBBS, DCH (Pediatrics)</p>
+                    <div class="details">
+                        <p><i class="fa-regular fa-clock"></i> <strong>Schedule:</strong> Mon - Wed (08:00 AM - 01:00 PM)</p>
+                        <p><i class="fa-solid fa-notes-medical"></i> <strong>Treats:</strong> Child Growth, Asthma, Childhood Fevers</p>
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="openModal('Dr. Michael Ross')">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Form for Appointment -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Book An Appointment</h2>
+            <form id="bookingForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="patientName">Full Name</label>
+                    <input type="text" id="patientName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="doctorSelect">Select Doctor</label>
+                    <select id="doctorSelect" required>
+                        <option value="">Choose Doctor</option>
+                        <option value="Dr. Sarah Khan">Dr. Sarah Khan (Cardiology)</option>
+                        <option value="Dr. David Chen">Dr. David Chen (Neurology)</option>
+                        <option value="Dr. Ayesha Ahmed">Dr. Ayesha Ahmed (Dermatology)</option>
+                        <option value="Dr. Michael Ross">Dr. Michael Ross (Pediatrics)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointmentDate">Date</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentTime">Time Slot</label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact & Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>AuraCare Hospital</h3>
+                <p>Providing advanced, compassionate care 24/7 with world-class doctors and medical standard.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#departments">Departments</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Medical City Avenue, Building #4</p>
+                <p><i class="fa-solid fa-phone"></i> +1 (800) 456-7890</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@auracare.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AuraCare Medical Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
